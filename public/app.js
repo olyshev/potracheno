@@ -2636,7 +2636,7 @@
         ? `${t('pgRateYear', String(h.rate).replace('.', state.lang === 'ru' ? ',' : '.'))} · ${h.ends ? `${t('pgUntil')} ${pgDate(h.ends)}` : `${t('pgSince')} ${pgDate(h.opened)}`}`
         : t('pgPutSub', money(h.invested, h.currency, { round: true }));
       const small = h.value === null ? `<small>${t('pgNoPrice')}</small>`
-        : h.kind === 'saving' ? (h.gain > 0.005 ? `<small class="up">${esc(signed(h.gain, h.currency))} ${t('pgAccrued')}</small>` : '')
+        : h.kind === 'saving' ? (h.gain > 0.005 ? `<small class="up">${esc(signed(h.gain, h.currency))}</small>` : '')
           : `<small class="${gainCls(h.gain)}">${esc(signed(h.gain, h.currency))}${h.pct === null ? '' : ` · ${esc(pgPct(h.pct))}`}</small>`;
       return `<button class="row" data-h="${h.id}"><span class="emoji" style="background:${h.kind === 'saving' ? '#fff957' : '#8fd9ae'};color:#000">${ico(h.kind === 'saving' ? 'savings' : 'trend_up', 22, '#000')}</span>
         <div class="row-main"><div class="row-title">${esc(h.name)}</div><div class="row-sub">${esc(sub)}</div></div>
