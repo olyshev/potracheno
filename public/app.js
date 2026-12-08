@@ -1041,11 +1041,12 @@
     ];
     return { id: 'limits-launch', dynamic: 'limits', duration: 6000, title: { ru: 'Лимиты', en: 'Limits' }, slides };
   }
+  // «Запускные» истории: неделя с даты публикации для всех и неделя с регистрации для новых пользователей
+  const launchWindowOpen = (published, days) => (state.daysSinceStart || 0) < days
+    || Math.floor((Date.parse(`${state.today}T00:00:00Z`) - Date.parse(`${published}T00:00:00Z`)) / 864e5) < days;
   function loadLimitsStory() {
     for (let i = STORIES.length - 1; i >= 0; i--) if (STORIES[i].dynamic === 'limits') STORIES.splice(i, 1);
-    const seen = (state.me.storySeenAt || {})['limits-launch'];
-    const daysSince = seen ? Math.floor((Date.parse(`${state.today}T00:00:00Z`) - Date.parse(`${seen}T00:00:00Z`)) / 864e5) : 0;
-    if (daysSince < LIMITS_STORY_DAYS) STORIES.unshift(buildLimitsStory());
+    if (launchWindowOpen('2026-11-02', LIMITS_STORY_DAYS)) STORIES.unshift(buildLimitsStory());
   }
 
   // ---------- история о запуске наград ----------
@@ -1080,9 +1081,7 @@
   function loadAwardsStory() {
     for (let i = STORIES.length - 1; i >= 0; i--) if (STORIES[i].dynamic === 'awards') STORIES.splice(i, 1);
     if (!state.me.awards) return;
-    const seen = (state.me.storySeenAt || {})['awards-launch'];
-    const daysSince = seen ? Math.floor((Date.parse(`${state.today}T00:00:00Z`) - Date.parse(`${seen}T00:00:00Z`)) / 864e5) : 0;
-    if (daysSince < AWARDS_STORY_DAYS) STORIES.unshift(buildAwardsStory());
+    if (launchWindowOpen('2026-11-02', AWARDS_STORY_DAYS)) STORIES.unshift(buildAwardsStory());
   }
 
   function loadMilestoneStory() {
