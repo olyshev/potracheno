@@ -25,7 +25,7 @@
       tabHome: 'Главная', tabStats: 'Статистика', spentIn: (m) => `Потрачено в ${{ 'январь': 'январе', 'февраль': 'феврале', 'март': 'марте', 'апрель': 'апреле', 'май': 'мае', 'июнь': 'июне', 'июль': 'июле', 'август': 'августе', 'сентябрь': 'сентябре', 'октябрь': 'октябре', 'ноябрь': 'ноябре', 'декабрь': 'декабре' }[String(m).toLowerCase()] || m}`,
       earnedIn: (m) => `Заработано в ${{ 'январь': 'январе', 'февраль': 'феврале', 'март': 'марте', 'апрель': 'апреле', 'май': 'мае', 'июнь': 'июне', 'июль': 'июле', 'август': 'августе', 'сентябрь': 'сентябре', 'октябрь': 'октябре', 'ноябрь': 'ноябре', 'декабрь': 'декабре' }[String(m).toLowerCase()] || m}`,
       repeatShort: 'регулярно', receiptShort: 'чек', byDay: 'По дням', noData: 'За этот месяц пока ничего нет', vsUsualShort: 'к обычной',
-      leftShare: (n) => `осталось ${n}% дохода`, overShort: 'расходы > доходов',
+      leftShare: (n) => `осталось ${n}% дохода`, overShort: 'расходы > доходы', underShort: 'расходы < доходы',
       piggy: 'Кубышка', pgTotal: 'Всего в кубышке', pgSav: 'Сбережения', pgInv: 'Инвестиции', pgGain: 'Доход', pgInterest: 'Начислено процентов', pgAll: 'за всё время',
       pgCushion: 'Подушка', pgCushionSub: 'ваших расходов', pgMo: 'мес.', pgPut: 'Вложено', pgNow: (v) => `сейчас ${v}`, pgReturn: 'Доходность', pgAddBtn: '+ Добавить',
       pgEmptySav: 'Добавьте вклад или накопительный счёт — проценты считаются сами', pgEmptyInv: 'Добавьте бумаги: с тикером цена обновляется сама раз в день', pgAccrued: 'начислено',
@@ -96,7 +96,7 @@
       firstEntryHint: 'Add your first expense', daysWithUs: (n) => `Tracking my money for ${n} day${n === 1 ? '' : 's'}`,
       tabHome: 'Home', tabStats: 'Statistics', spentIn: (m) => `Spent in ${m}`, earnedIn: (m) => `Earned in ${m}`,
       repeatShort: 'recurring', receiptShort: 'receipt', byDay: 'By day', noData: 'Nothing here for this month yet', vsUsualShort: 'vs usual',
-      leftShare: (n) => `${n}% of income left`, overShort: 'spent > earned',
+      leftShare: (n) => `${n}% of income left`, overShort: 'spent > earned', underShort: 'spent < earned',
       piggy: 'Piggy bank', pgTotal: 'Total in the piggy bank', pgSav: 'Savings', pgInv: 'Investments', pgGain: 'Gain', pgInterest: 'Interest earned', pgAll: 'all time',
       pgCushion: 'Cushion', pgCushionSub: 'of your spending', pgMo: 'mo', pgPut: 'Invested', pgNow: (v) => `now ${v}`, pgReturn: 'Return', pgAddBtn: '+ Add',
       pgEmptySav: 'Add a deposit or savings account — interest is calculated for you', pgEmptyInv: 'Add holdings: with a ticker the price updates by itself once a day', pgAccrued: 'earned',
@@ -1626,7 +1626,7 @@
       const mi2 = Number(prev.slice(5, 7)) - 1;
       const story = buildMonthStory(s);
       const sub = s.income > 0
-        ? `<div class="s ${sb(s) >= 0 ? 'g' : 'r'}">${sb(s) >= 0 ? t('leftShare', Math.round(sb(s) / s.income * 100)) : t('overShort')}</div>`
+        ? `<div class="s ${sb(s) >= 0 ? 'g' : 'r'}">${sb(s) >= 0 ? t('underShort') : t('overShort')}</div>`
         : (s.prevTotal > 0 ? `<div class="s ${s.total <= s.prevTotal ? 'g' : 'r'}">${s.total <= s.prevTotal ? '−' : '+'}${Math.abs(Math.round((s.total - s.prevTotal) / s.prevTotal * 100))}% ${t('vsPrev')}</div>` : '');
       box.innerHTML = `<div class="t">${t('monthResults')}</div><div class="p">${(state.lang === 'ru' ? MONTHS.ru : MONTHS.en)[mi2]}</div>
         <div class="v num">${s.income > 0 ? signed(sb(s), s.base) : money(s.total, s.base, { round: s.total >= 1000 })}</div>${sub}
